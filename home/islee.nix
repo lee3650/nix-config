@@ -12,6 +12,7 @@
     ./modules/vlc.nix
     ./modules/libreoffice.nix
     ./modules/kitty.nix
+    ./modules/tmux.nix
     ./modules/fuzzel.nix
     ./modules/gtk.nix
     ./modules/btop.nix
