@@ -12,7 +12,7 @@ nix-config/
 │   ├── configuration.nix          # system-level (boot, services, users, drivers)
 │   └── hardware-configuration.nix
 ├── home/
-│   ├── david.nix                  # imports every module below
+│   ├── islee.nix                  # imports every module below
 │   └── modules/                   # one file per program (git.nix, niri.nix, ...)
 └── dotfiles/                      # raw config files for unmanaged programs
     ├── niri/ noctalia/ nvim/ yazi/ kitty/ fuzzel/ btop/ fastfetch/
@@ -31,8 +31,7 @@ Most programs are configured one of two ways:
 ## Inputs
 
 niri and noctalia both come from nixpkgs, not flake inputs. The only
-non-nixpkgs input is `creamlinux`, which is unpackaged and used via its own
-`package.nix`.
+inputs are nixpkgs and home-manager.
 
 ## Building
 

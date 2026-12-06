@@ -16,12 +16,7 @@
         enable = true;
         configurationLimit = 10;
         edk2-uefi-shell.enable = false;
-        extraEntries."arch.conf" = ''
-          title Arch Linux
-          efi /efi/edk2-uefi-shell/shell.efi
-          options -nointerrupt -nomap -noversion HD2b:EFI\GRUB\grubx64.efi
-          sort-key z_arch
-        '';
+        # CLAUDE todo - link windows bootloader
       };
       efi.canTouchEfiVariables = true;
     };
@@ -47,36 +42,14 @@
       pulse.enable = true;
       wireplumber.enable = true;
     };
-    printing = {
-      enable = true;
-      browsed.enable = false;
-    };
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
     xserver.videoDrivers = [ "nvidia" ];
     udisks2.enable = true;
   };
 
-  hardware.printers = {
-    ensurePrinters = [
-      {
-        name = "Canon_TR4700_series";
-        deviceUri = "ipp://cE88DA900000.local/ipp/print";
-        model = "everywhere";
-      }
-    ];
-    ensureDefaultPrinter = "Canon_TR4700_series";
-  };
-
-  users.users.david = {
+  users.users.islee = {
     isNormalUser = true;
     extraGroups = [
       "wheel"
-      "ydotool"
-      "lpadmin"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
@@ -92,61 +65,7 @@
       "space_cache=v2"
     ];
 
-    "/mnt/games" = {
-      device = "/dev/disk/by-uuid/ecb93dad-adab-45a9-93db-98cfd2ed8b02";
-      fsType = "btrfs";
-      options = [
-        "compress=zstd"
-        "noatime"
-        "discard=async"
-        "space_cache=v2"
-        "nofail"
-      ];
-    };
-
-    "/mnt/storage" = {
-      device = "/dev/disk/by-uuid/99eef260-1730-4e2d-ae30-7f19210dd08f";
-      fsType = "btrfs";
-      options = [
-        "compress=zstd"
-        "noatime"
-        "space_cache=v2"
-        "nofail"
-      ];
-    };
-
-    "/mnt/arch-root" = {
-      device = "/dev/disk/by-uuid/3d3a5f2a-052f-4256-8e74-61cc2aa59781";
-      fsType = "btrfs";
-      options = [
-        "subvol=@"
-        "compress=zstd"
-        "noatime"
-        "nofail"
-      ];
-    };
-
-    "/mnt/arch-home" = {
-      device = "/dev/disk/by-uuid/3d3a5f2a-052f-4256-8e74-61cc2aa59781";
-      fsType = "btrfs";
-      options = [
-        "subvol=@home"
-        "compress=zstd"
-        "noatime"
-        "nofail"
-      ];
-    };
-
-    "/mnt/arch-boot" = {
-      device = "/dev/disk/by-uuid/76A3-4CC1";
-      fsType = "vfat";
-      options = [
-        "uid=1000"
-        "gid=100"
-        "umask=0077"
-        "nofail"
-      ];
-    };
+    # CLAUDE todo - figure out how to mount windows filesystem
   };
 
   programs = {
@@ -157,16 +76,11 @@
       enable = true;
       useNautilus = false;
     };
-    # ydotoold backend for minecraft-autoclick.sh: synthesizes input via
-    # /dev/uinput, so it works regardless of window focus restrictions on
-    # synthetic Wayland input.
-    ydotool.enable = true;
   };
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   security.rtkit.enable = true;
-  security.sudo.extraConfig = "Defaults timestamp_timeout=60";
 
   environment.systemPackages = with pkgs; [
     vim
@@ -210,7 +124,6 @@
       enable = true;
       extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
-    # fullscreen games assume origin (0,0); Xwayland puts DP-1 at y=1440
     gamescope.enable = true;
   };
 

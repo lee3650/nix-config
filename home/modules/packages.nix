@@ -42,9 +42,6 @@ in
     nh
     satty
     obsidian
-    a2ps
-    ghostscript
     gimp
-    depotdownloader
   ];
 }

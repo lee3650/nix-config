@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "creamlinux": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795786189,
-        "narHash": "sha256-nNigo4ZbIAFGekxLsoEL4uwwY9+KMW60DAwjNV4re9k=",
-        "owner": "Novattz",
-        "repo": "creamlinux-installer",
-        "rev": "fe2626f63a1154c2dbf2f0657eecd8373e79afc3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Novattz",
-        "repo": "creamlinux-installer",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -55,7 +39,6 @@
     },
     "root": {
       "inputs": {
-        "creamlinux": "creamlinux",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }

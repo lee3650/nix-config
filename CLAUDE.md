@@ -13,7 +13,7 @@ nix-config/
 │   ├── configuration.nix          # system-level (boot, services, users, drivers)
 │   └── hardware-configuration.nix
 ├── home/
-│   ├── david.nix                  # imports every module below
+│   ├── islee.nix                  # imports every module below
 │   └── modules/                   # one file per program (git.nix, niri.nix, ...)
 └── dotfiles/                      # raw config files for unmanaged programs
     ├── niri/ noctalia/ nvim/ yazi/ kitty/ fuzzel/ btop/ fastfetch/
@@ -23,7 +23,7 @@ nix-config/
 ## Two ways a program's config ends up managed here
 
 1. **Home-manager options** (e.g. `programs.git`, `programs.zsh`) — declared
-   in a `home/modules/<name>.nix`, imported from `home/david.nix`.
+   in a `home/modules/<name>.nix`, imported from `home/islee.nix`.
    Home-manager generates the file and symlinks it into place. No raw file
    needed in `dotfiles/`.
 
@@ -43,7 +43,7 @@ nix-config/
    copies into the store and requires a rebuild on every change.
 
 Adding a new program: create `home/modules/<name>.nix`, add it to the
-`imports` list in `home/david.nix`, and pick one of the two patterns above.
+`imports` list in `home/islee.nix`, and pick one of the two patterns above.
 
 ## Building / testing changes
 
@@ -91,8 +91,7 @@ with editing this repo. Use them proactively, not just when asked:
 
 No flake inputs are pinned for niri or noctalia: both come from nixpkgs
 (`programs.niri` in `configuration.nix`, `programs.noctalia` in
-`home/modules/noctalia.nix`). The only non-nixpkgs input is `creamlinux`
-(unpackaged, used via its own `package.nix`).
+`home/modules/noctalia.nix`). The only inputs are nixpkgs and home-manager.
 
 ## Conventions
 
@@ -116,13 +115,3 @@ This repo is intended to eventually go public. Never commit secrets,
 tokens, API keys, passwords, private SSH keys, or other personal/identifying
 data. If a config needs a secret, keep it out of the repo (env var, local
 untracked file, agenix/sops, etc.) rather than hardcoding it.
-
-Example (v4 noctalia, no longer used): a Wallhaven API key. `settings.json`
-keeps `wallhavenApiKey` blank and stays fully tracked; the real key lives in
-`~/.config/noctalia/wallhaven-api-key` (untracked, chmod 600) and is passed
-via `NOCTALIA_WALLHAVEN_API_KEY`, set in `spawn-at-startup` in
-`dotfiles/niri/config.kdl`, which noctalia-shell prioritizes over the JSON
-field. Prefer this pattern (native env-var override, or a local untracked
-file read at spawn/build time) over `git update-index --skip-worktree`,
-which silently stops tracking *all* future changes to a file, not just the
-secret field.

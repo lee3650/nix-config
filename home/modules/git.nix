@@ -2,7 +2,7 @@ _:
 {
   programs.git = {
     enable = true;
-    settings.user.name = "dmirak";
-    settings.user.email = "dmirakian1023@gmail.com";
+    settings.user.name = "islee";
+    settings.user.email = "isaacl822@icloud.com";
   };
 }

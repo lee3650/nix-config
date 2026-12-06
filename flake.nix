@@ -8,11 +8,6 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    creamlinux = {
-      url = "github:Novattz/creamlinux-installer";
-      flake = false;
-    };
   };
 
   outputs =
@@ -34,7 +29,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = { inherit inputs; };
-              users.david = import ./home/david.nix;
+              users.islee = import ./home/islee.nix;
               backupFileExtension = "backup";
             };
           }
