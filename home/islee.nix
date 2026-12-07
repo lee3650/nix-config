@@ -3,6 +3,7 @@ _:
   imports = [
     ./modules/git.nix
     ./modules/zsh.nix
+    ./modules/ssh.nix
     ./modules/firefox.nix
     ./modules/nvim.nix
     ./modules/tmux.nix

@@ -21,6 +21,7 @@ in
     claude-code
     p7zip
     file
+    wl-clipboard
     vlc
     libreoffice
     discord

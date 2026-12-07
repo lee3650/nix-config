@@ -48,6 +48,13 @@
     };
     xserver.videoDrivers = [ "nvidia" ];
     udisks2.enable = true;
+    keyd = {
+      enable = true;
+      keyboards.default = {
+        ids = [ "*" ];
+        settings.main.capslock = "backspace";
+      };
+    };
   };
 
   users.users.islee = {

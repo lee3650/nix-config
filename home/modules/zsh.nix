@@ -4,7 +4,14 @@ _:
 
   programs.zsh = {
     enable = true;
+    oh-my-zsh = {
+      enable = true;
+      theme = "agnoster";
+      plugins = [ "git" ];
+    };
     initContent = ''
+      DEFAULT_USER="$USER"
+
       # kernel-modules is the closure of every module, out-of-tree ones
       # (nvidia) included, so a driver bump shows up even when the kernel
       # itself is unchanged.
