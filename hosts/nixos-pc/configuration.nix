@@ -34,7 +34,11 @@
   time.timeZone = "America/Chicago";
 
   services = {
-    displayManager.ly.enable = true;
+    displayManager.sddm = {
+      enable = true;
+      wayland.enable = true;
+    };
+    desktopManager.plasma6.enable = true;
     pipewire = {
       enable = true;
       alsa.enable = true;
@@ -70,15 +74,8 @@
 
   programs = {
     nix-ld.enable = true;
-    xwayland.enable = true;
     zsh.enable = true;
-    niri = {
-      enable = true;
-      useNautilus = false;
-    };
   };
-
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   security.rtkit.enable = true;
 
@@ -87,30 +84,11 @@
     wget
     git
     kitty
-    wireplumber # provides wpctl, used by niri's volume/mic binds
-    xwayland-satellite
   ];
 
   fonts.packages = with pkgs; [
-    #nerd-fonts.jetbrains-mono
-    maple-mono.NF-unhinted
     noto-fonts
   ];
-
-  # without an explicit sans-serif, GTK's default Cantarell falls back to
-  # Noto Sans CJK, which renders latin text at CJK widths
-  fonts.fontconfig.defaultFonts = {
-    sansSerif = [
-      "Noto Sans"
-      "Noto Sans CJK SC"
-    ];
-    serif = [
-      "Noto Serif"
-      "Noto Serif CJK SC"
-    ];
-    monospace = [ "Maple Mono NF" ];
-    emoji = [ "Noto Color Emoji" ];
-  };
 
   nix.settings.experimental-features = [
     "nix-command"

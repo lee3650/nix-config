@@ -19,14 +19,10 @@ in
     nodejs
     gcc
     claude-code
-    gnumake # telescope-fzf-native.nvim build step
-    swaylock
-    playerctl
-    brightnessctl
-    orca
-    prismlauncher
-    protontricks
     p7zip
+    file
+    vlc
+    libreoffice
     discord
     gh
     statix
@@ -40,7 +36,6 @@ in
     nix-diff
     nix-tree
     nh
-    satty
     obsidian
     gimp
   ];

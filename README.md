@@ -1,7 +1,6 @@
 # nix-config
 
-My personal NixOS flake config. [Niri](https://github.com/YaLTeR/niri)/Wayland desktop, themed with
-[noctalia-shell](https://github.com/noctalia-dev/noctalia-shell).
+My personal NixOS flake config. KDE Plasma 6/Wayland desktop.
 
 ## Layout
 
@@ -13,25 +12,22 @@ nix-config/
 │   └── hardware-configuration.nix
 ├── home/
 │   ├── islee.nix                  # imports every module below
-│   └── modules/                   # one file per program (git.nix, niri.nix, ...)
+│   └── modules/                   # one file per program (git.nix, zsh.nix, ...)
 └── dotfiles/                      # raw config files for unmanaged programs
-    ├── niri/ noctalia/ nvim/ yazi/ kitty/ fuzzel/ btop/ fastfetch/
-    └── scripts/
+    └── btop/
 ```
 
 Most programs are configured one of two ways:
 
 - **Home-manager options** (e.g. `programs.git`) declared directly in a
   `home/modules/<name>.nix`.
-- **Raw configs** without full home-manager option coverage (niri's KDL,
-  nvim's Lua tree, ...) live under `dotfiles/`, and the matching
-  `home/modules/<name>.nix` symlinks it into place with
-  `mkOutOfStoreSymlink` so edits show up without a rebuild.
+- **Raw configs** without full home-manager option coverage live under
+  `dotfiles/`, and the matching `home/modules/<name>.nix` symlinks it into
+  place with `mkOutOfStoreSymlink` so edits show up without a rebuild.
 
 ## Inputs
 
-niri and noctalia both come from nixpkgs, not flake inputs. The only
-inputs are nixpkgs and home-manager.
+The only inputs are nixpkgs and home-manager.
 
 ## Building
 
@@ -45,14 +41,6 @@ nixos-rebuild-switch
 # update flake inputs and apply (zsh alias, uses nh)
 nixos-upgrade
 ```
-
-## Secrets
-
-Config files that need a secret (e.g. `dotfiles/noctalia/settings.json`'s
-`wallhavenApiKey`) keep the field blank in the repo. The real value lives
-in an untracked, permission-locked file outside the repo and gets injected
-at spawn time via an environment variable that the app prioritizes over
-the (blank) JSON field. See `CLAUDE.md` for the exact pattern.
 
 ## License
 

@@ -4,14 +4,7 @@ _:
 
   programs.zsh = {
     enable = true;
-    oh-my-zsh = {
-      enable = true;
-      theme = "agnoster";
-      plugins = [ "git" "z" "sudo" "colored-man-pages" "command-not-found" ];
-    };
     initContent = ''
-      DEFAULT_USER="$USER"
-
       # kernel-modules is the closure of every module, out-of-tree ones
       # (nvidia) included, so a driver bump shows up even when the kernel
       # itself is unchanged.
@@ -29,11 +22,8 @@ _:
           print -P "%F{green}no reboot needed%f"
         fi
       }
-
-      fastfetch
     '';
     shellAliases = {
-      note = "nvim ~/.notes.md";
       nixos-rebuild-switch = "sudo nixos-rebuild switch --flake ~/nix-config#nixos-pc && nixos-needs-reboot";
       nixos-upgrade = "sudo chown -R islee ~/nix-config/.git/objects && nh os switch -u -H nixos-pc ~/nix-config && nixos-needs-reboot";
     };

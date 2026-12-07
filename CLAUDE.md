@@ -1,6 +1,6 @@
 # nix-config
 
-Single-host NixOS flake config for `nixos-pc` (nvidia, niri/wayland). This
+Single-host NixOS flake config for `nixos-pc` (nvidia, KDE Plasma 6/wayland). This
 repo is the source of truth for system config, home-manager config, and raw
 dotfiles that don't have full home-manager module coverage.
 
@@ -14,10 +14,9 @@ nix-config/
 │   └── hardware-configuration.nix
 ├── home/
 │   ├── islee.nix                  # imports every module below
-│   └── modules/                   # one file per program (git.nix, niri.nix, ...)
+│   └── modules/                   # one file per program (git.nix, zsh.nix, ...)
 └── dotfiles/                      # raw config files for unmanaged programs
-    ├── niri/ noctalia/ nvim/ yazi/ kitty/ fuzzel/ btop/ fastfetch/
-    └── scripts/
+    └── btop/
 ```
 
 ## Two ways a program's config ends up managed here
@@ -27,17 +26,16 @@ nix-config/
    Home-manager generates the file and symlinks it into place. No raw file
    needed in `dotfiles/`.
 
-2. **Raw/unmanaged configs** (niri's KDL, nvim's lua tree — anything without
-   full option coverage) — the actual file lives under `dotfiles/`, and the
-   matching `home/modules/<name>.nix` points at it with
-   `mkOutOfStoreSymlink`:
+2. **Raw/unmanaged configs** (anything without full option coverage, e.g.
+   btop) — the actual file lives under `dotfiles/`, and the matching
+   `home/modules/<name>.nix` points at it with `mkOutOfStoreSymlink`:
 
    ```nix
-   xdg.configFile."niri/config.kdl".source =
-     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
+   xdg.configFile."btop".source =
+     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/btop";
    ```
 
-   This symlinks `~/.config/niri/config.kdl` straight to the repo file so
+   This symlinks `~/.config/btop` straight to the repo directory so
    edits show up without rebuilding. Use `.source = ../../dotfiles/...`
    (without `mkOutOfStoreSymlink`) only for files rarely edited, since that
    copies into the store and requires a rebuild on every change.
@@ -71,13 +69,10 @@ with editing this repo. Use them proactively, not just when asked:
   `.nix` file, alongside the `nixos-rebuild build` check.
 - `deadnix .` — finds unused bindings/imports in `.nix` files; run after
   editing or removing code from a module.
-- `shellcheck` — lint any shell scripts under `dotfiles/scripts/` before
-  handing them back.
-- `jq` — inspect/edit JSON dotfiles precisely (e.g.
-  `dotfiles/niri/*.json`) instead of freehand
-  text edits.
-- `taplo` — lint/format TOML dotfiles (e.g.
-  `dotfiles/yazi/flavors/noctalia.yazi/flavor.toml`).
+- `shellcheck` — lint any shell scripts before handing them back.
+- `jq` — inspect/edit JSON dotfiles precisely instead of freehand text
+  edits.
+- `taplo` — lint/format TOML dotfiles.
 - `fd` — prefer over `find` for locating files in this repo.
 - `difftastic` (`difft`) — structural diff for reviewing changes,
   especially in Nix/TOML/JSON where a plain line diff is noisy.
@@ -89,9 +84,8 @@ with editing this repo. Use them proactively, not just when asked:
 
 ## Pins
 
-No flake inputs are pinned for niri or noctalia: both come from nixpkgs
-(`programs.niri` in `configuration.nix`, `programs.noctalia` in
-`home/modules/noctalia.nix`). The only inputs are nixpkgs and home-manager.
+Plasma comes from nixpkgs (`services.desktopManager.plasma6` in
+`configuration.nix`). The only inputs are nixpkgs and home-manager.
 
 ## Conventions
 
@@ -107,7 +101,7 @@ No flake inputs are pinned for niri or noctalia: both come from nixpkgs
   Nix itself is whitespace-insensitive, but every formatter in the
   ecosystem (`nixfmt`, `nixpkgs-fmt`, `alejandra`) hardcodes 2 spaces with
   no tabs option, and nixpkgs itself is formatted that way — fighting that
-  isn't worth it. Everywhere else (Lua, shell, TOML, KDL) use tabs.
+  isn't worth it. Everywhere else (Lua, shell, TOML) use tabs.
 
 ## Sensitive data
 
