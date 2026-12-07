@@ -76,7 +76,19 @@
       "space_cache=v2"
     ];
 
-    # CLAUDE todo - figure out how to mount windows filesystem
+    "/mnt/windows" = {
+      device = "/dev/disk/by-uuid/CCEEC697EEC678EA";
+      fsType = "ntfs3";
+      options = [
+        "uid=1000"
+        "gid=100"
+        "dmask=022"
+        "fmask=133"
+        "windows_names"
+        "nofail"
+        "x-systemd.automount"
+      ];
+    };
   };
 
   programs = {

@@ -39,5 +39,8 @@ in
     nh
     obsidian
     gimp
+    go
+    delve
+    golangci-lint
   ];
 }
