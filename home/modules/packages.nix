@@ -42,5 +42,6 @@ in
     go
     delve
     golangci-lint
+    python3
   ];
 }
