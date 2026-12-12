@@ -8,6 +8,7 @@
       gopls
       gotools
       gofumpt
+      buf
       ripgrep
       fd
     ];
@@ -22,6 +23,7 @@
         p.gowork
         p.lua
         p.nix
+        p.proto
       ]))
       conform-nvim
       telescope-nvim
@@ -60,7 +62,7 @@
           hints = { parameterNames = true, assignVariableTypes = true },
         } },
       })
-      vim.lsp.enable("gopls")
+      vim.lsp.enable({ "gopls", "buf_ls" })
       vim.lsp.inlay_hint.enable(true)
       vim.diagnostic.config({ virtual_text = true })
 
