@@ -45,5 +45,6 @@ in
     python3
     tilt
     gnumake
+    buf
   ];
 }
