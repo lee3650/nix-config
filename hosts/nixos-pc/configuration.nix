@@ -61,6 +61,7 @@
     isNormalUser = true;
     extraGroups = [
       "wheel"
+      "docker"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
@@ -95,6 +96,8 @@
     nix-ld.enable = true;
     zsh.enable = true;
   };
+
+  virtualisation.docker.enable = true;
 
   security.rtkit.enable = true;
 

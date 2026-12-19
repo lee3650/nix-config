@@ -43,5 +43,7 @@ in
     delve
     golangci-lint
     python3
+    tilt
+    gnumake
   ];
 }
