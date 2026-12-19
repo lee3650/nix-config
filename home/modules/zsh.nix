@@ -33,6 +33,9 @@ _:
     shellAliases = {
       nixos-rebuild-switch = "sudo nixos-rebuild switch --flake ~/nix-config#nixos-pc && nixos-needs-reboot";
       nixos-upgrade = "sudo chown -R islee ~/nix-config/.git/objects && nh os switch -u -H nixos-pc ~/nix-config && nixos-needs-reboot";
+      gorounds = "cd ~/Documents/gamedev/wildcard/rounds-fps";
+      gonotes = "cd ~/Documents/Notes";
+      goanalytics = "cd ~/Documents/gamedev/wildcard/rounds-fps/Analytics";
     };
   };
 }
